@@ -28,3 +28,8 @@ where n is the number of issues (assuming short titles).
 If the number of issues doubles, the work roughly doubles.
 ## This week's work
 https://github.com/MaramAlnouti/devinsight-field-training
+## Week 02
+- [Requirements](docs/week02/SRS.md)
+- [User stories and backlog](docs/week02/user_stories.md)
+- [Diagrams](docs/week02/diagrams.md)
+- [Project backlog](https://github.com/users/MaramAlnouti/projects/1/views/1)
