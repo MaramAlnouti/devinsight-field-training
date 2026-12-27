@@ -3,8 +3,8 @@
 A small Python tool that loads software issues from JSON, validates them,
 searches and sorts them, and prints a summary.
 
-**Student:** YOUR NAME
-**GitHub username:** YOUR USERNAME
+**Student:** MARAM ALNOUTI
+**GitHub username:** Maram Alnouti
 
 ## Setup
     python -m venv .venv
