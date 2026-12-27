@@ -1,14 +1,14 @@
+import sys
+from storage import load_issues
 from validator import validate_issue
 from tracker import IssueTracker
 
-issues = [
-    {"id": 1, "title": "Login button does not work", "priority": "high", "status": "open"},
-    {"id": 2, "title": "Typo on home page", "priority": "low", "status": "closed"},
-    {"id": 3, "title": "Page loads slowly", "priority": "medium", "status": "open"},
-    {"id": 4, "title": "App crashes on save", "priority": "high", "status": "in_progress"},
-    {"id": 5, "title": "Wrong date format", "priority": "low", "status": "open"},
-    {"id": 6, "title": "", "priority": "high", "status": "open"},
-]
+path = sys.argv[1] if len(sys.argv) > 1 else "data/issues.json"
+
+try:
+    issues = load_issues(path)
+except (OSError, ValueError) as error:
+    sys.exit(f"Could not load {path}: {error}")
 
 # 1) Validate
 valid_issues = []

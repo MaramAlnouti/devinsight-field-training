@@ -1,0 +1,9 @@
+Rejected 1: ID is repeated
+Rejected 2: Title is missing
+Rejected 3: Invalid priority
+Find ID 2: None
+Find ID 99: None
+Search 'login': []
+Sorted by priority:
+1 high Valid issue
+Summary: {'total': 1, 'by_priority': {'high': 1}, 'by_status': {'open': 1}}

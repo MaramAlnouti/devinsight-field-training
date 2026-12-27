@@ -1,0 +1,28 @@
+# DevInsight AI Lite - Week 01
+
+A small Python tool that loads software issues from JSON, validates them,
+searches and sorts them, and prints a summary.
+
+**Student:** YOUR NAME
+**GitHub username:** YOUR USERNAME
+
+## Setup
+    python -m venv .venv
+    .venv\Scripts\activate
+
+No external libraries are needed.
+
+## Run
+    python src\main.py
+    python src\main.py data\invalid_issues.json
+    python src\main.py data\empty.json
+
+## Project structure
+- `src/` - main.py, storage.py, validator.py, tracker.py
+- `data/` - valid, invalid and empty sample inputs
+- `docs/` - sample outputs
+
+## Big-O: search_title
+`search_title` checks every issue title one by one, so it is O(n),
+where n is the number of issues (assuming short titles).
+If the number of issues doubles, the work roughly doubles.

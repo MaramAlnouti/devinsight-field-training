@@ -1,0 +1,10 @@
+Find ID 2: {'id': 2, 'title': 'Typo on home page', 'priority': 'low', 'status': 'closed'}
+Find ID 99: None
+Search 'login': [{'id': 1, 'title': 'Login button does not work', 'priority': 'high', 'status': 'open'}]
+Sorted by priority:
+1 high Login button does not work
+4 high App crashes on save
+3 medium Page loads slowly
+2 low Typo on home page
+5 low Wrong date format
+Summary: {'total': 5, 'by_priority': {'high': 2, 'low': 2, 'medium': 1}, 'by_status': {'open': 3, 'closed': 1, 'in_progress': 1}}
