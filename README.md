@@ -26,3 +26,5 @@ No external libraries are needed.
 `search_title` checks every issue title one by one, so it is O(n),
 where n is the number of issues (assuming short titles).
 If the number of issues doubles, the work roughly doubles.
+## This week's work
+https://github.com/MaramAlnouti/devinsight-field-training
