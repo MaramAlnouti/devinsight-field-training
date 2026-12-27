@@ -33,3 +33,5 @@ print("Search 'login':", tracker.search_title("login"))
 print("Sorted by priority:")
 for issue in tracker.sort_by_priority():
     print(issue["id"], issue["priority"], issue["title"])
+
+print("Summary:", tracker.summary())
