@@ -10,6 +10,7 @@ Open http://127.0.0.1:8000/ui
 A user must exist before adding an issue (POST /users in /docs).
 
 ## Screenshots
+Note: the interface design was updated after these screenshots. The features are the same.
 ### Create an issue
 ![Create](1_create.png)
 ### Validation error
