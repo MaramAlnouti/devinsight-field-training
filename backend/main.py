@@ -5,9 +5,10 @@ from pydantic import BaseModel, Field
 
 from backend.database import Base, SessionLocal, engine
 from backend.models import Issue, User
+from backend.web import router
 
 Base.metadata.create_all(engine)
-app = FastAPI()
+app = FastAPI(title="DevInsight AI Lite")
 
 
 class NewUser(BaseModel):
@@ -17,9 +18,27 @@ class NewUser(BaseModel):
 
 class NewIssue(BaseModel):
     model_config = {"str_strip_whitespace": True}
+
     title: str = Field(min_length=1)
     description: str = ""
     reporter_id: int
+
+
+class UpdateIssue(BaseModel):
+    model_config = {"str_strip_whitespace": True}
+
+    title: str = Field(default=None, min_length=1)
+    priority: Literal["low", "medium", "high"] = None
+    status: Literal["open", "in_progress", "closed"] = None
+    duplicate_of: int | None = None
+    close_reason: str | None = None
+
+
+def find_issue(db, issue_id):
+    issue = db.get(Issue, issue_id)
+    if issue is None:
+        raise HTTPException(404, "Issue not found")
+    return issue
 
 
 @app.post("/users")
@@ -48,21 +67,6 @@ def add_issue(data: NewIssue):
 def show_issues():
     with SessionLocal() as db:
         return db.query(Issue).all()
-class UpdateIssue(BaseModel):
-    model_config = {"str_strip_whitespace": True}
-
-    title: str = Field(default=None, min_length=1)
-    priority: Literal["low", "medium", "high"] = None
-    status: Literal["open", "in_progress", "closed"] = None
-    duplicate_of: int | None = None
-    close_reason: str | None = None
-
-
-def find_issue(db, issue_id):
-    issue = db.get(Issue, issue_id)
-    if issue is None:
-        raise HTTPException(404, "Issue not found")
-    return issue
 
 
 @app.get("/issues/{issue_id}")
@@ -92,3 +96,6 @@ def delete_issue(issue_id: int):
         db.delete(issue)
         db.commit()
         return {"message": "deleted"}
+
+
+app.include_router(router)
