@@ -39,3 +39,6 @@ https://github.com/MaramAlnouti/devinsight-field-training
 - Run: `python -m uvicorn backend.main:app --reload`
 ## Week 04
 - [Web interface and screenshots](docs/week04/README.md)
+## Week 05
+- [Classifier and evaluation](ml/README.md)
+- [Results](ml/results.md)

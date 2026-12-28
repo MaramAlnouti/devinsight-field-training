@@ -1,0 +1,121 @@
+text,category
+Login button is not visible on small screens,ui
+Text overlaps the image on the home page,ui
+The menu does not open when clicked,ui
+Font is too small to read in the settings page,ui
+Save button is hidden behind the footer,ui
+Dark mode shows white text on white background,ui
+The dropdown list is cut off at the bottom,ui
+Icons are misaligned in the top bar,ui
+The popup window cannot be closed,ui
+Table columns are too narrow on mobile,ui
+The logo looks stretched on the dashboard,ui
+Scroll bar is missing on the issues page,ui
+Button color does not change on hover,ui
+The search box is placed outside the screen,ui
+Checkbox labels are not aligned with the boxes,ui
+The sidebar covers the page content,ui
+Spelling mistake in the welcome message,ui
+The form layout breaks on tablets,ui
+Images do not fit inside the cards,ui
+The loading spinner stays on top of the text,ui
+Date picker appears in the wrong position,ui
+Link text is invisible in the header,ui
+Page title is cut in half on phones,ui
+The submit button is greyed out and looks disabled,ui
+Tabs are displayed in two lines,ui
+The tooltip blocks the button under it,ui
+Margins are uneven on the profile page,ui
+The chart legend overlaps the chart,ui
+Cannot reach the cancel button with the keyboard,ui
+The background color makes the labels hard to see,ui
+The dashboard takes thirty seconds to load,performance
+The app becomes very slow after one hour,performance
+Search results appear after a long delay,performance
+Memory usage keeps growing until the app freezes,performance
+Uploading a small file takes several minutes,performance
+The page freezes while scrolling a long list,performance
+CPU usage goes to one hundred percent on startup,performance
+Saving an issue takes more than ten seconds,performance
+The server responds slowly at peak time,performance
+Images load very slowly on the home page,performance
+The application lags when typing in the form,performance
+Export to PDF takes too long to finish,performance
+Startup time increased after the last update,performance
+The request times out when many users are online,performance
+Filtering by status is extremely slow,performance
+The browser tab stops responding on large reports,performance
+Switching between pages has a long delay,performance
+The mobile app drains the battery quickly,performance
+Animations are choppy and stuttering,performance
+Login takes a full minute to complete,performance
+The report generation hangs for a long time,performance
+The system is sluggish with one thousand records,performance
+Response time of the API is too high,performance
+The list refreshes slowly after deleting an item,performance
+Video preview keeps buffering,performance
+Opening the settings screen is very slow,performance
+The app uses too much memory on old laptops,performance
+Background sync makes everything slow,performance
+Downloading attachments is very slow,performance
+The sort action takes forever with many rows,performance
+Passwords are shown in plain text in the logs,security
+A reporter can delete issues without permission,security
+The session does not expire after logout,security
+Anyone can open the admin page without logging in,security
+The API returns password hashes to all users,security
+SQL injection is possible in the search field,security
+Scripts in the title are executed in the browser,security
+The secret key is committed to the repository,security
+Users can see private issues of other users,security
+There is no limit on wrong password attempts,security
+The site sends login data over an insecure connection,security
+A user can change their own role to reviewer,security
+The reset password link never expires,security
+Error messages reveal the database structure,security
+Uploaded files are not checked for malware,security
+Forms have no protection against cross site requests,security
+The token is visible in the address bar,security
+Weak passwords like 1234 are accepted,security
+A logged out user can still access data with the back button,security
+Email addresses of users are exposed publicly,security
+Another account can be accessed by changing the ID in the link,security
+The certificate of the website is not valid,security
+Database credentials are written inside the code,security
+Deleted users can still log in,security
+An attacker can upload an executable script,security
+Permissions are not checked on the delete endpoint,security
+Sensitive data is stored without encryption,security
+The login page accepts an empty password,security
+Cookies are readable by any script,security
+Unauthorized requests can update issue status,security
+Records disappear after restarting the server,database
+The same issue is saved twice in the table,database
+Saving fails with a foreign key constraint error,database
+The database is locked when two users save,database
+Deleted issues still appear in the list,database
+Migration fails because a column is missing,database
+The priority value is stored as null,database
+Updating an issue overwrites the wrong row,database
+The connection to the database is lost randomly,database
+Duplicate usernames are allowed in the users table,database
+The backup file cannot be restored,database
+Query returns no rows although data exists,database
+Special characters are corrupted after saving,database
+The transaction is not rolled back after an error,database
+The table was not created on first run,database
+Dates are saved in the wrong time zone in storage,database
+The ID sequence restarts and reuses old numbers,database
+Orphan records remain after deleting a user,database
+The description is truncated when stored,database
+Database file grows very large with empty data,database
+Changes are not committed to the database,database
+Integrity error appears when adding a new record,database
+The schema does not match the models,database
+Status column accepts values that are not allowed,database
+Data is lost when the service is redeployed,database
+The join returns wrong reporter for some issues,database
+Cannot connect to PostgreSQL with the given address,database
+The index is missing on the title column,database
+Import inserts rows with shifted columns,database
+Counts in the summary do not match the stored rows,database
