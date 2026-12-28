@@ -33,3 +33,7 @@ https://github.com/MaramAlnouti/devinsight-field-training
 - [User stories and backlog](docs/week02/user_stories.md)
 - [Diagrams](docs/week02/diagrams.md)
 - [Project backlog](https://github.com/users/MaramAlnouti/projects/1/views/1)
+## Week 03
+- Backend code: [backend](backend)
+- [API documentation](docs/week03/API.md)
+- Run: `python -m uvicorn backend.main:app --reload`
