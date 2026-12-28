@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}DevInsight{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f5f6fa; color: #1e2233; }
+    .topbar { background: #171a2b; }
+    .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 1.15rem; }
+    .brand span { color: #8b8cf8; }
+    .wrap { max-width: 1000px; }
+    .panel { background: #fff; border: 1px solid #e6e8f0; border-radius: 14px; box-shadow: 0 2px 10px rgba(20,24,50,.05); }
+    .stat { padding: 16px 20px; }
+    .stat b { display: block; font-size: 1.8rem; line-height: 1.2; }
+    .stat small { color: #6b7086; }
+    .btn { border-radius: 9px; font-weight: 500; }
+    .btn-primary { background: #5457e5; border-color: #5457e5; }
+    .btn-primary:hover { background: #4346c9; border-color: #4346c9; }
+    .form-control, .form-select { border-radius: 9px; }
+    th { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: #6b7086 !important; }
+    td, th { padding: 14px 18px !important; vertical-align: middle; }
+    .issue-link { color: #1e2233; font-weight: 600; text-decoration: none; }
+    .issue-link:hover { color: #5457e5; }
+    .pill { display: inline-block; padding: 3px 12px; border-radius: 99px; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+    .high { background: #fde8e8; color: #b42318; }
+    .medium { background: #fef3d6; color: #93590c; }
+    .low { background: #e3f6e8; color: #1d7a3d; }
+    .open { background: #e6efff; color: #2451b7; }
+    .in_progress { background: #f1e9ff; color: #6b34c9; }
+    .closed { background: #eceef2; color: #555b6e; }
+    /* calm theme */
+    body { background: #f4f6f8; color: #27323f; }
+    .topbar { background: #2f4156; }
+    .brand span { color: #a9c6de; }
+    h1 { color: #2f4156; font-weight: 600; }
+    .stat { border-left: 4px solid #5b7c99; }
+    .stat b { color: #2f4156; font-weight: 600; }
+    .row > div:nth-child(2) .stat { border-left-color: #7ea0c4; }
+    .row > div:nth-child(3) .stat { border-left-color: #9a8fb5; }
+    .row > div:nth-child(4) .stat { border-left-color: #c08a86; }
+    thead th { background: #eef2f5 !important; color: #4a5a6b !important; }
+    .btn-primary, .btn-primary:hover { background: #3f5f7f; border-color: #3f5f7f; }
+    .btn-primary:hover { background: #2f4156; }
+    .issue-link:hover { color: #3f5f7f; }
+    .high { background: #f5e6e5; color: #8f3f3a; }
+    .medium { background: #f4eedf; color: #7a6023; }
+    .low { background: #e5efe8; color: #3d6b4c; }
+    .open { background: #e6eef6; color: #35597d; }
+    .in_progress { background: #edeaf3; color: #5c4f7d; }
+    .closed { background: #eceef0; color: #5b6570; }
+  </style>
+</head>
+<body>
+  <nav class="topbar py-3 mb-4">
+    <div class="container wrap"><a class="brand" href="/ui">Dev<span>Insight</span></a></div>
+  </nav>
+  <main class="container wrap pb-5">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
