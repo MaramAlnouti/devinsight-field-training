@@ -6,17 +6,10 @@
 
   <form class="panel p-4" method="post" action="/ui/new">
     <label class="form-label" for="title">Title</label>
-    <input class="form-control mb-3" id="title" name="title" required>
+    <input class="form-control mb-3" id="title" name="title" maxlength="200" required>
 
     <label class="form-label" for="description">Description</label>
-    <textarea class="form-control mb-3" id="description" name="description" rows="4"></textarea>
-
-    <label class="form-label" for="reporter">Reporter</label>
-    <select class="form-select mb-4" id="reporter" name="reporter_id" required>
-      {% for user in users %}
-      <option value="{{ user.id }}">{{ user.username }}</option>
-      {% endfor %}
-    </select>
+    <textarea class="form-control mb-3" id="description" name="description" rows="4" maxlength="2000"></textarea>
 
     <button class="btn btn-primary" type="submit">Save</button>
     <a class="btn btn-light" href="/ui">Cancel</a>

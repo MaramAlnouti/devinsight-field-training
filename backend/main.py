@@ -1,37 +1,46 @@
+"""Application setup and JSON API."""
+import os
+import secrets
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+from fastapi import Depends, FastAPI, HTTPException
+from pydantic import BaseModel, ConfigDict, Field
+from starlette.middleware.sessions import SessionMiddleware
 
+from backend import services
+from backend.ai import similar_issues
 from backend.database import Base, SessionLocal, engine
-from backend.models import Issue, User
+from backend.models import Issue
+from backend.security import editable_fields, require_user
 from backend.web import router
 
 Base.metadata.create_all(engine)
 app = FastAPI(title="DevInsight AI Lite")
 
-
-class NewUser(BaseModel):
-    username: str = Field(min_length=1)
-    role: Literal["reporter", "reviewer", "developer"]
-
-
-class NewIssue(BaseModel):
-    model_config = {"str_strip_whitespace": True}
-
-    title: str = Field(min_length=1)
-    description: str = ""
-    reporter_id: int
+# The secret comes from the environment. A random one is used for local runs.
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=os.getenv("SECRET_KEY") or secrets.token_hex(32),
+    same_site="lax",
+    https_only=os.getenv("HTTPS_ONLY") == "1",
+    max_age=8 * 60 * 60,
+)
 
 
-class UpdateIssue(BaseModel):
-    model_config = {"str_strip_whitespace": True}
+class InputModel(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
 
-    title: str = Field(default=None, min_length=1)
+
+class NewIssue(InputModel):
+    title: str = Field(min_length=1, max_length=200)
+    description: str = Field(default="", max_length=2000)
+
+
+class UpdateIssue(InputModel):
+    title: str = Field(default=None, min_length=1, max_length=200)
+    description: str = Field(default=None, max_length=2000)
     priority: Literal["low", "medium", "high"] = None
     status: Literal["open", "in_progress", "closed"] = None
-    duplicate_of: int | None = None
-    close_reason: str | None = None
 
 
 def find_issue(db, issue_id):
@@ -41,61 +50,60 @@ def find_issue(db, issue_id):
     return issue
 
 
-@app.post("/users")
-def add_user(data: NewUser):
-    with SessionLocal() as db:
-        if db.query(User).filter_by(username=data.username).first():
-            raise HTTPException(409, "Username already exists")
-        user = User(username=data.username, role=data.role)
-        db.add(user)
-        db.commit()
-        return {"message": "saved", "id": user.id}
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 
 
-@app.post("/issues")
-def add_issue(data: NewIssue):
+@app.post("/issues", status_code=201)
+def add_issue(data: NewIssue, user=Depends(require_user)):
     with SessionLocal() as db:
-        if db.get(User, data.reporter_id) is None:
-            raise HTTPException(400, "Reporter does not exist")
-        issue = Issue(title=data.title, description=data.description, reporter_id=data.reporter_id)
-        db.add(issue)
-        db.commit()
-        return {"message": "saved", "id": issue.id}
+        issue = services.create_issue(db, user, data.title, data.description)
+        return {"message": "saved", "id": issue.id, "category": issue.category}
 
 
 @app.get("/issues")
-def show_issues():
+def show_issues(user=Depends(require_user)):
     with SessionLocal() as db:
         return db.query(Issue).all()
 
 
 @app.get("/issues/{issue_id}")
-def show_one(issue_id: int):
+def show_one(issue_id: int, user=Depends(require_user)):
     with SessionLocal() as db:
         return find_issue(db, issue_id)
 
 
-@app.patch("/issues/{issue_id}")
-def update_issue(issue_id: int, data: UpdateIssue):
+@app.get("/issues/{issue_id}/similar")
+def show_similar(issue_id: int, user=Depends(require_user)):
     with SessionLocal() as db:
         issue = find_issue(db, issue_id)
-        if data.duplicate_of is not None:
-            if data.duplicate_of == issue_id or db.get(Issue, data.duplicate_of) is None:
-                raise HTTPException(400, "Invalid original issue")
-        for field, value in data.model_dump(exclude_unset=True).items():
+        return [
+            {"id": other.id, "title": other.title, "score": score}
+            for other, score in similar_issues(issue, db.query(Issue).all())
+        ]
+
+
+@app.patch("/issues/{issue_id}")
+def update_issue(issue_id: int, data: UpdateIssue, user=Depends(require_user)):
+    with SessionLocal() as db:
+        issue = find_issue(db, issue_id)
+        changes = data.model_dump(exclude_unset=True)
+        if not set(changes) <= editable_fields(user, issue):
+            raise HTTPException(403, "Your role cannot change these fields")
+        for field, value in changes.items():
             setattr(issue, field, value)
         db.commit()
         return {"message": "updated"}
 
 
 @app.delete("/issues/{issue_id}")
-def delete_issue(issue_id: int):
+def delete_issue(issue_id: int, user=Depends(require_user)):
+    if user.role != "reviewer":
+        raise HTTPException(403, "Only a reviewer can delete issues")
     with SessionLocal() as db:
-        issue = find_issue(db, issue_id)
-        db.query(Issue).filter_by(duplicate_of=issue_id).update({"duplicate_of": None})
-        db.delete(issue)
-        db.commit()
-        return {"message": "deleted"}
+        services.delete_issue(db, find_issue(db, issue_id))
+    return {"message": "deleted"}
 
 
 app.include_router(router)

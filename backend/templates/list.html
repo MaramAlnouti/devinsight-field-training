@@ -38,7 +38,7 @@
   <div class="panel table-responsive">
     {% if issues %}
     <table class="table table-hover mb-0">
-      <thead><tr><th>ID</th><th>Title</th><th>Priority</th><th>Status</th></tr></thead>
+      <thead><tr><th>ID</th><th>Title</th><th>Priority</th><th>Status</th><th>Category</th></tr></thead>
       <tbody>
         {% for issue in issues %}
         <tr>
@@ -46,6 +46,7 @@
           <td><a class="issue-link" href="/ui/{{ issue.id }}/edit">{{ issue.title }}</a></td>
           <td><span class="pill {{ issue.priority }}">{{ issue.priority }}</span></td>
           <td><span class="pill {{ issue.status }}">{{ issue.status.replace("_", " ") }}</span></td>
+          <td class="text-secondary">{{ issue.category or "-" }}</td>
         </tr>
         {% endfor %}
       </tbody>

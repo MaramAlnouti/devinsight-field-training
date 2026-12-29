@@ -42,3 +42,5 @@ https://github.com/MaramAlnouti/devinsight-field-training
 ## Week 05
 - [Classifier and evaluation](ml/README.md)
 - [Results](ml/results.md)
+## Week 06
+- [AI features and security](docs/week06/README.md)

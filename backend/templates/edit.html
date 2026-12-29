@@ -2,19 +2,22 @@
 {% block title %}Issue {{ issue.id }}{% endblock %}
 {% block content %}
   <h1 class="h3 mb-3">Issue #{{ issue.id }}</h1>
+  {% if msg %}<div class="alert alert-success">{{ msg }}</div>{% endif %}
   {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+  <p class="text-secondary">Predicted category: <b>{{ issue.category or "-" }}</b> (a suggestion, please check it)
+    {% if issue.close_reason %}<br>{{ issue.close_reason }}{% endif %}</p>
 
-  <form class="panel p-4" method="post">
+  <form class="panel p-4 mb-3" method="post" action="/ui/{{ issue.id }}/edit">
     <label class="form-label" for="title">Title</label>
-    <input class="form-control mb-3" id="title" name="title" value="{{ issue.title }}" required>
+    <input class="form-control mb-3" id="title" name="title" value="{{ issue.title }}" maxlength="200" {% if "title" not in can %}disabled{% endif %} required>
 
     <label class="form-label" for="description">Description</label>
-    <textarea class="form-control mb-3" id="description" name="description" rows="4">{{ issue.description }}</textarea>
+    <textarea class="form-control mb-3" id="description" name="description" rows="4" maxlength="2000" {% if "description" not in can %}disabled{% endif %}>{{ issue.description }}</textarea>
 
     <div class="row">
       <div class="col-md-6 mb-3">
         <label class="form-label" for="priority">Priority</label>
-        <select class="form-select" id="priority" name="priority">
+        <select class="form-select" id="priority" name="priority" {% if "priority" not in can %}disabled{% endif %}>
           {% for p in ["low", "medium", "high"] %}
           <option {% if p == issue.priority %}selected{% endif %}>{{ p }}</option>
           {% endfor %}
@@ -22,7 +25,7 @@
       </div>
       <div class="col-md-6 mb-3">
         <label class="form-label" for="status">Status</label>
-        <select class="form-select" id="status" name="status">
+        <select class="form-select" id="status" name="status" {% if "status" not in can %}disabled{% endif %}>
           {% for s in ["open", "in_progress", "closed"] %}
           <option {% if s == issue.status %}selected{% endif %}>{{ s }}</option>
           {% endfor %}
@@ -30,7 +33,33 @@
       </div>
     </div>
 
-    <button class="btn btn-primary" type="submit">Save changes</button>
-    <a class="btn btn-light" href="/ui">Cancel</a>
+    <div>
+      {% if can %}<button class="btn btn-primary" type="submit">Save changes</button>{% endif %}
+      <a class="btn btn-light" href="/ui">Back</a>
+    </div>
   </form>
+
+  <div class="panel p-4 mb-3">
+    <h2 class="h6">Possible duplicates</h2>
+    {% for other, score in similar %}
+    <div class="d-flex justify-content-between align-items-center border-top py-2">
+      <span><a class="issue-link" href="/ui/{{ other.id }}/edit">#{{ other.id }} {{ other.title }}</a>
+        <small class="text-secondary">similarity {{ score }}</small></span>
+      {% if user.role == "reviewer" %}
+      <form class="m-0" method="post" action="/ui/{{ issue.id }}/duplicate">
+        <input type="hidden" name="original_id" value="{{ other.id }}">
+        <button class="btn btn-sm btn-outline-secondary" type="submit">Close as duplicate</button>
+      </form>
+      {% endif %}
+    </div>
+    {% else %}
+    <p class="text-secondary m-0">No similar issues found.</p>
+    {% endfor %}
+  </div>
+
+  {% if user.role == "reviewer" %}
+  <form method="post" action="/ui/{{ issue.id }}/delete" onsubmit="return confirm('Delete this issue?')">
+    <button class="btn btn-outline-danger" type="submit">Delete issue</button>
+  </form>
+  {% endif %}
 {% endblock %}
