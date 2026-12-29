@@ -50,3 +50,5 @@ https://github.com/MaramAlnouti/devinsight-field-training
 
 ## Final delivery
 - [Week 08 documentation](docs/week08/README.md)
+
+Copyright (c) 2026 Maram Alnouti. All rights reserved.
