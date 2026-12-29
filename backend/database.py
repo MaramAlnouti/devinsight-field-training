@@ -6,7 +6,8 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./devinsight.db")
 
-engine = create_engine(DATABASE_URL)
+# pool_pre_ping reconnects if a hosted database closed an idle connection.
+engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 SessionLocal = sessionmaker(bind=engine)
 
 
