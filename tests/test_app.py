@@ -1,3 +1,9 @@
+import time
+
+from backend.database import SessionLocal
+from backend.models import Issue
+
+
 def test_health(anonymous):
     assert anonymous.get("/health").json() == {"status": "ok"}
 
@@ -61,3 +67,56 @@ def test_sign_up_rejects_bad_input(anonymous):
     short = {"username": "newuser", "password": "123"}
     assert anonymous.post("/ui/register", data=taken).status_code == 400
     assert anonymous.post("/ui/register", data=short).status_code == 400
+
+
+def add_issue(reporter_id=1, **fields):
+    with SessionLocal() as db:
+        issue = Issue(reporter_id=reporter_id, **fields)
+        db.add(issue)
+        db.commit()
+        return issue.id
+
+
+def test_search_filter_and_sort(login):
+    add_issue(title="Alpha page", priority="low")
+    add_issue(title="Beta page", priority="high")
+    add_issue(title="Gamma menu", priority="medium", status="closed")
+    client = login("rep")
+
+    found = client.get("/ui?q=page").text
+    assert "Alpha page" in found and "Gamma menu" not in found
+    closed = client.get("/ui?status=closed").text
+    assert "Gamma menu" in closed and "Alpha page" not in closed
+    ordered = client.get("/ui?sort=priority").text
+    assert ordered.index("Beta page") < ordered.index("Gamma menu") < ordered.index("Alpha page")
+
+
+def test_summary_counts_all_issues(login):
+    add_issue(title="One", priority="high")
+    add_issue(title="Two", priority="low", status="closed")
+    page = login("rep").get("/ui?q=One").text  # summary ignores the search
+    for expected in ["high: 1", "medium: 0", "low: 1", "open: 1", "closed: 1"]:
+        assert expected in page
+
+
+def test_close_duplicate_saves_reason(login):
+    original = add_issue(title="Login fails")
+    copy = add_issue(title="Login fails again")
+    reviewer = login("rev")
+    reviewer.post(f"/ui/{copy}/duplicate", data={"original_id": original})
+    issue = reviewer.get(f"/issues/{copy}").json()
+    assert issue["status"] == "closed"
+    assert issue["close_reason"] == f"Duplicate of issue #{original}"
+
+
+def test_search_is_fast_with_1000_issues(login):
+    with SessionLocal() as db:
+        db.add_all([Issue(reporter_id=1, title=f"Sample issue {n}") for n in range(1000)])
+        db.commit()
+    client = login("rep")
+    start = time.perf_counter()
+    response = client.get("/ui?q=issue 99")
+    elapsed = time.perf_counter() - start
+    print(f"search time: {elapsed:.3f}s")
+    assert response.status_code == 200
+    assert elapsed < 2

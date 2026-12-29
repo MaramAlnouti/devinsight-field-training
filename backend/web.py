@@ -1,4 +1,5 @@
 """Web pages."""
+from collections import Counter
 from urllib.parse import quote
 
 from fastapi import APIRouter, Form, Request
@@ -97,10 +98,13 @@ def list_page(request: Request, msg: str = "", q: str = "", status: str = "", so
         if status:
             query = query.filter(Issue.status == status)
         issues = query.order_by(Issue.id).all()
+        everything = db.query(Issue.priority, Issue.status).all()
     if sort == "priority":
         order = {"high": 0, "medium": 1, "low": 2}
         issues = sorted(issues, key=lambda i: order[i.priority])
-    data = {"issues": issues, "msg": msg, "q": q, "status": status, "sort": sort}
+    data = {"issues": issues, "msg": msg, "q": q, "status": status, "sort": sort,
+            "by_priority": Counter(row.priority for row in everything),
+            "by_status": Counter(row.status for row in everything)}
     return page(request, "list.html", data)
 
 

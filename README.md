@@ -47,3 +47,6 @@ https://github.com/MaramAlnouti/devinsight-field-training
 ## Week 07
 - [Tests and deployment](docs/week07/README.md)
 - [Live application](https://devinsight-maram.onrender.com)
+
+## Final delivery
+- [Week 08 documentation](docs/week08/README.md)

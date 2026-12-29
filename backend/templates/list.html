@@ -14,6 +14,13 @@
     <div class="col-6 col-md-3"><div class="panel stat"><b>{{ issues|selectattr("priority", "equalto", "high")|list|length }}</b><small>High priority</small></div></div>
   </div>
 
+  <div class="panel px-3 py-2 mb-3 small">
+    <div><b>All issues by priority:</b>
+      {% for p in ["high", "medium", "low"] %}<span class="pill {{ p }} ms-1">{{ p }}: {{ by_priority[p] }}</span>{% endfor %}</div>
+    <div class="mt-1"><b>All issues by status:</b>
+      {% for s in ["open", "in_progress", "closed"] %}<span class="pill {{ s }} ms-1">{{ s.replace("_", " ") }}: {{ by_status[s] }}</span>{% endfor %}</div>
+  </div>
+
   <form class="row g-2 mb-3" method="get" action="/ui">
     <div class="col-md-5">
       <input class="form-control" name="q" value="{{ q }}" placeholder="Search title" aria-label="Search title">

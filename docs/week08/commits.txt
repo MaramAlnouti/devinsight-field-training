@@ -1,0 +1,22 @@
+e9162d9 2026-12-30 maramalnouti Add reporter sign up
+ed5ecb2 2026-12-30 maramalnouti Add week 7 deployment docs
+9fa0dd8 2026-12-30 maramalnouti Add PostgreSQL driver
+d9810f9 2026-12-30 maramalnouti Use Ubuntu 24.04 in CI
+12c613e 2026-12-30 maramalnouti Add tests and CI workflow
+86f15dd 2026-12-30 maramalnouti Complete week 6 integration and security
+c4517bf 2026-12-29 maramalnouti Add week 5 issue classifier
+195f2e7 2026-12-29 maramalnouti Add design update note
+f45b475 2026-12-29 maramalnouti Redesign web interface
+289cd9b 2026-12-28 maramalnouti Complete week 4 web interface
+c50cde0 2026-12-28 maramalnouti Complete week 3 backend and API docs
+a172fc1 2026-12-28 maramalnouti Add issue API with database
+515d565 2026-12-28 maramalnouti Add SRS and user stories
+54bf6a2 2026-12-28 maramalnouti Complete week 2 documentation
+718ece5 2026-12-28 maramalnouti Add week 2 SRS, user stories and diagrams
+9ce45a1 2026-12-28 MaramAlnouti Update README with new section for weekly work
+7eccc4a 2026-12-28 maramalnouti Update README
+7d910e8 2026-12-28 maramalnouti Add README, sample data and outputs
+1bb1069 2026-12-28 maramalnouti Add summary
+6ffbd26 2026-12-28 maramalnouti Add search and sorting
+929456d 2026-12-28 maramalnouti Add issue validation
+120b73d 2026-12-28 maramalnouti Add sample issues
