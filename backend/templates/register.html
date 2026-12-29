@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+  <div class="mx-auto" style="max-width: 380px">
+    <h1 class="h3 mb-3">Sign up</h1>
+    {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+    <form class="panel p-4" method="post" action="/ui/register">
+      <label class="form-label" for="username">Username</label>
+      <input class="form-control mb-3" id="username" name="username" minlength="3" maxlength="30" required>
+      <label class="form-label" for="password">Password (at least 8 characters)</label>
+      <input class="form-control mb-4" id="password" name="password" type="password" minlength="8" maxlength="128" required>
+      <button class="btn btn-primary w-100" type="submit">Create account</button>
+    </form>
+    <p class="text-center mt-3">Have an account? <a href="/ui/login">Log in</a></p>
+  </div>
+{% endblock %}

@@ -48,3 +48,16 @@ def test_duplicate_suggestion(login):
     second = reporter.post("/issues", json={"title": "Login button is broken"}).json()["id"]
     similar = reporter.get(f"/issues/{second}/similar").json()
     assert similar[0]["title"] == "Login button does not work"
+
+
+def test_sign_up_creates_reporter_only(anonymous):
+    form = {"username": "newuser", "password": "long-password", "role": "reviewer"}
+    response = anonymous.post("/ui/register", data=form)
+    assert "newuser (reporter)" in response.text
+
+
+def test_sign_up_rejects_bad_input(anonymous):
+    taken = {"username": "rep", "password": "long-password"}
+    short = {"username": "newuser", "password": "123"}
+    assert anonymous.post("/ui/register", data=taken).status_code == 400
+    assert anonymous.post("/ui/register", data=short).status_code == 400

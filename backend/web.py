@@ -4,12 +4,13 @@ from urllib.parse import quote
 from fastapi import APIRouter, Form, Request
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
+from sqlalchemy.exc import IntegrityError
 
 from backend import services
 from backend.ai import similar_issues
 from backend.database import SessionLocal
 from backend.models import Issue, User
-from backend.security import editable_fields, get_user, verify_password
+from backend.security import editable_fields, get_user, hash_password, verify_password
 
 router = APIRouter()
 templates = Jinja2Templates(directory="backend/templates")
@@ -45,6 +46,37 @@ def login(request: Request, username: str = Form(""), password: str = Form("")):
         return page(request, "login.html", {"error": "Wrong username or password"}, 401)
     request.session.clear()
     request.session["user_id"] = user.id
+    return go("/ui")
+
+
+@router.get("/ui/register")
+def register_page(request: Request):
+    return page(request, "register.html", {"error": ""})
+
+
+@router.post("/ui/register")
+def register(request: Request, username: str = Form(""), password: str = Form("")):
+    username = username.strip()
+
+    def fail(error):
+        return page(request, "register.html", {"error": error}, 400)
+
+    if not (3 <= len(username) <= 30) or not username.isalnum():
+        return fail("Username must be 3 to 30 letters or numbers")
+    if not (8 <= len(password) <= 128):
+        return fail("Password must be 8 to 128 characters")
+    with SessionLocal() as db:
+        if db.query(User).filter_by(username=username).first():
+            return fail("Username is already taken")
+        # The role is fixed here, so nobody can sign up as a reviewer or developer.
+        user = User(username=username, password_hash=hash_password(password), role="reporter")
+        db.add(user)
+        try:
+            db.commit()
+        except IntegrityError:
+            return fail("Username is already taken")
+        request.session.clear()
+        request.session["user_id"] = user.id
     return go("/ui")
 
 

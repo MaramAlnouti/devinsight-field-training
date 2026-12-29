@@ -31,7 +31,8 @@ Open http://127.0.0.1:8000/ui and log in.
 - Input length and allowed values are validated.
 - SQL is built by SQLAlchemy and HTML output is escaped by Jinja.
 - `SECRET_KEY` and `DATABASE_URL` come from environment variables.
-- Users are created from the command line, so nobody can register as a reviewer.
+- Sign up creates reporter accounts only. Reviewer and developer accounts are
+  created from the command line.
 
 ## Privacy
 Only a username, a password hash and a role are stored about a user.
@@ -43,8 +44,3 @@ Only a username, a password hash and a role are stored about a user.
 
 ## Changes from earlier weeks
 `POST /users` was removed; users are now created with `create_user.py`. All issue endpoints require login.
-## Screenshots
-![Predicted category](1_category.png)
-![Possible duplicates](2_duplicates.png)
-![Closed as duplicate](3_closed.png)
-![Developer can change status only](4_developer.png)
