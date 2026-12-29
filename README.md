@@ -44,3 +44,6 @@ https://github.com/MaramAlnouti/devinsight-field-training
 - [Results](ml/results.md)
 ## Week 06
 - [AI features and security](docs/week06/README.md)
+## Week 07
+- [Tests and deployment](docs/week07/README.md)
+- [Live application](https://devinsight-maram.onrender.com)
